@@ -2,8 +2,8 @@ import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 
 export enum Type {
-    LIKE = 'like',
-    DISLIKE = 'dislike'
+    like = 'like',
+    dislike = 'dislike'
 }
 
 @Schema({ timestamps: { createdAt: true, updatedAt: false } })

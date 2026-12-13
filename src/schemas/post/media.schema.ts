@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
 export enum MediaType {
-  IMAGE = 'image',
-  VIDEO = 'video',
+  image = 'imagem',
+  video = 'vídeo',
 }
 
 @Schema({ _id: false })

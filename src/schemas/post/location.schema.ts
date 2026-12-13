@@ -9,15 +9,14 @@ export class Location {
     @Prop({ required: true })
     name: string;
 
-    // Todos campos abaixos inferi que são opcionais
-    @Prop()
-    city?: string;
+    @Prop({ required: true })
+    city: string;
 
-    @Prop()
-    state?: string;
+    @Prop({ required: true })
+    state: string;
 
-    @Prop()
-    country?: string;
+    @Prop({ required: true })
+    country: string;
 
     @Prop()
     address?: string;

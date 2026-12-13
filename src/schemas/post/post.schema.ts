@@ -7,11 +7,11 @@ import { PostUser, PostUserSchema } from './postuser.schema';
 import { MaxLength } from 'class-validator';
 
 export enum TypeTag {
-    TIP = 'tip',
-    WARNING = 'warning',
-    REVIEW = 'review',
-    QUESTION = 'question',
-    EXPERIENCE = 'experience'
+    tip = 'Dica',
+    warning = 'Aviso',
+    review = 'Avaliação',
+    question = 'Dúvida',
+    experience = 'Experiência'
 }
 
 @Schema({ timestamps: { createdAt: true, updatedAt: true } })
@@ -35,7 +35,7 @@ export class Post {
     media?: Media[]; // Array de mídias associadas ao post
 
     @Prop({ required: true })
-    language: string;
+    language: string; // fazer o enum de linguagens
 
     @Prop({ required: true })
     showUserData: boolean;
@@ -47,7 +47,7 @@ export class Post {
     trendingScore: number;
 
     // Avisamos ao TypeScript que essa data existe (não precisa do @Prop aqui)
-    createdAt?: Date;
+    createdAt?: Date; // ver se eu uso isso sabendo que o mongoose já cria automaticamente
 }
 
 export const PostSchema = SchemaFactory.createForClass(Post);

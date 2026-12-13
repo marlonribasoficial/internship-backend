@@ -15,11 +15,11 @@ export class User {
   @Prop()
   hashedPassword?: string;
 
-  @Prop({ type: String, default: null })
-  appleId?: string | null;
+  @Prop({ type: String })
+  appleId?: string;
 
-  @Prop({ type: String, default: null })
-  googleId?: string | null;
+  @Prop({ type: String })
+  googleId?: string;
 
   @Prop()
   birthDate?: Date;

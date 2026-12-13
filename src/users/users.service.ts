@@ -31,19 +31,26 @@ export class UsersService {
       user = await this.findByGoogleId(profile.googleId);
     }
 
+    if (!user && profile.email) {
+      user = await this.userModel.findOne({ email: profile.email });
+    }
+
     if (user) {
+      if (profile.appleId && !user.appleId) {
+        user.appleId = profile.appleId;
+      }
       if (profile.email && !user.email) {
         user.email = profile.email;
-        await user.save();
       }
+      await user.save();
       return user;
     }
 
     return this.userModel.create({
       name: profile.name,
-      email: profile.email,
-      appleId: profile.appleId ?? null,
-      googleId: profile.googleId ?? null,
+      email: profile.email || undefined,
+      appleId: profile.appleId || undefined,
+      googleId: profile.googleId || undefined,
       photoUrl: profile.photoUrl,
     });
   }
@@ -53,7 +60,7 @@ export class UsersService {
       const user = await this.userModel.findByIdAndUpdate(
         userId,
         { ...dto },
-        { new: true, runValidators: true },
+        { returnDocument: 'after', runValidators: true },
       );
 
       if (!user) {
@@ -81,7 +88,7 @@ export class UsersService {
   async updateUser(id: string, updateUserDto: UpdateUserDto) {
     try {
       return await this.userModel.findByIdAndUpdate(id, updateUserDto, {
-        new: true,
+        returnDocument: 'after',
         runValidators: true,
       });
     } catch (error) {

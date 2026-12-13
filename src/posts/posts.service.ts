@@ -47,7 +47,7 @@ export class PostsService {
     const post = await this.postModel.findById(id);
     if (!post) throw new NotFoundException(`Post with id ${id} not found`);
     if (post.user.id.toString() !== userId) throw new ForbiddenException('You can only edit your own posts');
-    return this.postModel.findByIdAndUpdate(id, updatePostDto, { new: true, runValidators: true });
+    return this.postModel.findByIdAndUpdate(id, updatePostDto, { returnDocument: 'after', runValidators: true });
   }
 
   async deletePost(id: string, userId: string) {

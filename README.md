@@ -4,7 +4,6 @@
 
 ### REST API para uma rede social construída como challenge do Apple Developer Academy.
 
-![Status](https://img.shields.io/badge/status-em%20desenvolvimento-0F6E56?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Node.js-0F6E56?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-0F6E56?style=for-the-badge&logo=nestjs&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-0F6E56?style=for-the-badge&logo=mongodb&logoColor=white)

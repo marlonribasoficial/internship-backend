@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { OAuthProfile } from '../auth/interfaces/oauth-profile.interface';
@@ -69,20 +73,30 @@ export class UsersService {
 
       return user;
     } catch (error) {
-      if (error instanceof Error && 'code' in error && (error as any).code === 11000) throw new ConflictException('Nickname already in use');
-      
+      if (error instanceof Error && 'code' in error && error.code === 11000)
+        throw new ConflictException('Nickname already in use');
+
       throw error;
     }
   }
 
-  private static readonly PUBLIC_FIELDS = '-hashedPassword -appleId -googleId -__v';
+  private static readonly PUBLIC_FIELDS =
+    '-hashedPassword -appleId -googleId -__v';
 
   getUsers(page: number, limit: number) {
-    return this.userModel.find().select(UsersService.PUBLIC_FIELDS).skip((page - 1) * limit).limit(limit).lean();
+    return this.userModel
+      .find()
+      .select(UsersService.PUBLIC_FIELDS)
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .lean();
   }
 
   getUsersById(id: string) {
-    return this.userModel.findById(id).select(UsersService.PUBLIC_FIELDS).lean();
+    return this.userModel
+      .findById(id)
+      .select(UsersService.PUBLIC_FIELDS)
+      .lean();
   }
 
   async updateUser(id: string, updateUserDto: UpdateUserDto) {
@@ -92,7 +106,8 @@ export class UsersService {
         runValidators: true,
       });
     } catch (error) {
-      if (error instanceof Error && 'code' in error && (error as any).code === 11000) throw new ConflictException('Nickname already in use');
+      if (error instanceof Error && 'code' in error && error.code === 11000)
+        throw new ConflictException('Nickname already in use');
 
       throw error;
     }

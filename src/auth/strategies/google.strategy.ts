@@ -1,6 +1,5 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Request } from 'express';
 import { Strategy } from 'passport-custom';
 
 /**
@@ -13,7 +12,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     super();
   }
 
-  validate(_req: Request): never {
+  validate(): never {
     throw new UnauthorizedException('Google sign-in not implemented yet');
   }
 }

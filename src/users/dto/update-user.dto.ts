@@ -1,4 +1,10 @@
-import { IsString, IsUrl, IsOptional, MinLength, MaxLength } from 'class-validator';
+import {
+  IsString,
+  IsUrl,
+  IsOptional,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 
 export class UpdateUserDto {
   @IsOptional()

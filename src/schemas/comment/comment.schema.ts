@@ -5,14 +5,14 @@ import { CommentUser, CommentUserSchema } from './commentuser.schema';
 
 @Schema({ timestamps: { createdAt: true, updatedAt: false } })
 export class Comment {
-    @Prop({ type: Types.ObjectId, ref: Post.name, required: true })
-    postId: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: Post.name, required: true })
+  postId: Types.ObjectId;
 
-    @Prop({ type: CommentUserSchema, required: true })
-    user: CommentUser;
+  @Prop({ type: CommentUserSchema, required: true })
+  user: CommentUser;
 
-    @Prop({ required: true })
-    message: string;
+  @Prop({ required: true })
+  message: string;
 }
 
 export const CommentSchema = SchemaFactory.createForClass(Comment);

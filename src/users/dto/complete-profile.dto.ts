@@ -1,4 +1,13 @@
-import { IsDate, IsNotEmpty, IsOptional, IsString, IsUrl, MaxDate, MaxLength, MinLength } from 'class-validator';
+import {
+  IsDate,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUrl,
+  MaxDate,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class CompleteProfileDto {

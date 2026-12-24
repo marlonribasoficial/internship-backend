@@ -1,11 +1,21 @@
-import { Controller, Get, Patch, Delete, Param, Body, NotFoundException, UseGuards, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Patch,
+  Delete,
+  Param,
+  Body,
+  NotFoundException,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UsersService } from './users.service';
 import { CompleteProfileDto } from './dto/complete-profile.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { ProfileCompleteGuard } from 'src/auth/guards/profile-complete.guard';
-import { PaginationDto } from 'src/common/dto/pagination.dto'
+import { ProfileCompleteGuard } from '../auth/guards/profile-complete.guard';
+import { PaginationDto } from '../common/dto/pagination.dto';
 import mongoose from 'mongoose';
 
 @Controller('users')
@@ -22,7 +32,10 @@ export class UsersController {
 
   @Patch('me/complete-profile')
   @UseGuards(JwtAuthGuard)
-  async completeProfile(@CurrentUser() user: { sub: string }, @Body() dto: CompleteProfileDto) {
+  async completeProfile(
+    @CurrentUser() user: { sub: string },
+    @Body() dto: CompleteProfileDto,
+  ) {
     return this.usersService.completeProfile(user.sub, dto);
   }
 
@@ -43,7 +56,10 @@ export class UsersController {
 
   @Patch('me')
   @UseGuards(JwtAuthGuard, ProfileCompleteGuard)
-  async updateUser(@CurrentUser() user: { sub: string }, @Body() dto: UpdateUserDto) {
+  async updateUser(
+    @CurrentUser() user: { sub: string },
+    @Body() dto: UpdateUserDto,
+  ) {
     return this.usersService.updateUser(user.sub, dto);
   }
 

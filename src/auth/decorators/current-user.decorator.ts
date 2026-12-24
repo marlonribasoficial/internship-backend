@@ -3,6 +3,6 @@ import { JwtPayload } from '../interfaces/jwt-payload.interface';
 
 export const CurrentUser = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext): JwtPayload => {
-    return ctx.switchToHttp().getRequest().user;
+    return ctx.switchToHttp().getRequest<{ user: JwtPayload }>().user;
   },
 );

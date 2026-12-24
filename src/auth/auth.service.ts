@@ -21,7 +21,10 @@ export interface AuthResponse {
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly usersService: UsersService, private readonly jwtService: JwtService) {}
+  constructor(
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async oauthLogin(profile: OAuthProfile): Promise<AuthResponse> {
     const user = await this.usersService.findOrCreateOAuthUser(profile);
@@ -29,7 +32,11 @@ export class AuthService {
   }
 
   private buildAuthResponse(user: UserDocument): AuthResponse {
-    const isProfileComplete = !!(user.nickname && user.birthDate && user.country);
+    const isProfileComplete = !!(
+      user.nickname &&
+      user.birthDate &&
+      user.country
+    );
 
     const payload: JwtPayload = {
       sub: user._id.toString(),

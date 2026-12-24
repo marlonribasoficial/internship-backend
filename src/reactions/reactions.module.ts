@@ -7,7 +7,9 @@ import { ReactionsService } from './reactions.service';
 
 @Module({
   imports: [
-    MongooseModule.forFeature([{ name: Reaction.name, schema: ReactionSchema }]),
+    MongooseModule.forFeature([
+      { name: Reaction.name, schema: ReactionSchema },
+    ]),
     forwardRef(() => PostsModule),
   ],
   controllers: [ReactionsController],

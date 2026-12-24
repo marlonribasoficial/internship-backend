@@ -28,10 +28,12 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
       }),
       inject: [ConfigService],
     }),
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 100,
-    }]),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 100,
+      },
+    ]),
     UsersModule,
     PostsModule,
     CommentsModule,
@@ -41,6 +43,9 @@ import { GlobalExceptionFilter } from './common/filters/global-exception.filter'
     ReportsModule,
   ],
   controllers: [AppController],
-  providers: [{ provide: APP_FILTER, useClass: GlobalExceptionFilter }, { provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [
+    { provide: APP_FILTER, useClass: GlobalExceptionFilter },
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+  ],
 })
 export class AppModule {}

@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post, Param, UseGuards } from '@nestjs/common';
-import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
-import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
-import { ProfileCompleteGuard } from 'src/auth/guards/profile-complete.guard';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { ProfileCompleteGuard } from '../auth/guards/profile-complete.guard';
 import { ReactionsService } from './reactions.service';
 import { CreateReactionDto } from './dto/create-reaction.dto';
 
@@ -21,7 +21,11 @@ export class ReactionsController {
 
   @Post()
   @UseGuards(JwtAuthGuard, ProfileCompleteGuard)
-  async react(@Param('postId') postId: string, @CurrentUser() user: { sub: string }, @Body() dto: CreateReactionDto) {
+  async react(
+    @Param('postId') postId: string,
+    @CurrentUser() user: { sub: string },
+    @Body() dto: CreateReactionDto,
+  ) {
     return this.reactionsService.react(postId, user.sub, dto.type);
   }
 }

@@ -15,8 +15,10 @@ export class AppleStrategy extends PassportStrategy(Strategy, 'apple') {
   }
 
   async validate(req: Request): Promise<OAuthProfile> {
-    const identityToken = req.body?.identityToken as string | undefined;
-    const name = req.body?.name as string | undefined;
+    const { identityToken, name } = (req.body ?? {}) as {
+      identityToken?: string;
+      name?: string;
+    };
 
     if (!identityToken) {
       throw new UnauthorizedException('identityToken is required');
@@ -33,7 +35,9 @@ export class AppleStrategy extends PassportStrategy(Strategy, 'apple') {
         name: name ?? payload.email?.split('@')[0] ?? 'User',
       };
 
-      this.logger.log(`Apple login — appleId: ${profile.appleId}, email: ${profile.email}, name: ${profile.name}`);
+      this.logger.log(
+        `Apple login — appleId: ${profile.appleId}, email: ${profile.email}, name: ${profile.name}`,
+      );
 
       return profile;
     } catch {

@@ -2,11 +2,11 @@ import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
 import { Types } from 'mongoose';
 
 export enum Reason {
-    SPAM = 'spam',
-    OFFENSIVE = 'offensive',
-    FAKE_INFORMATION = 'fake_information',
-    HARASSMENT = 'harassment',
-    OTHER = 'other'
+  SPAM = 'spam',
+  OFFENSIVE = 'offensive',
+  FAKE_INFORMATION = 'fake_information',
+  HARASSMENT = 'harassment',
+  OTHER = 'other',
 }
 
 @Schema({ timestamps: { createdAt: true, updatedAt: false } })

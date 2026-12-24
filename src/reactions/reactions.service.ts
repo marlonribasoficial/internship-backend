@@ -1,15 +1,22 @@
-import { Inject, Injectable, NotFoundException, BadRequestException, ConflictException, forwardRef } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ConflictException,
+  forwardRef,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
+import { Model, Types, mongo } from 'mongoose';
 import { Reaction, Type as ReactionType } from '../schemas/reaction.schema';
-import { PostsService } from 'src/posts/posts.service';
-import { MongoServerError } from 'mongodb';
+import { PostsService } from '../posts/posts.service';
 
 @Injectable()
 export class ReactionsService {
   constructor(
     @InjectModel(Reaction.name) private readonly reactionModel: Model<Reaction>,
-    @Inject(forwardRef(() => PostsService)) private readonly postsService: PostsService,
+    @Inject(forwardRef(() => PostsService))
+    private readonly postsService: PostsService,
   ) {}
 
   // TODO: migrate to Option B — include myReaction in the post response via an optional JWT guard.
@@ -17,13 +24,15 @@ export class ReactionsService {
   // essa função precisa ser chamada antes de retornar um post para o cliente, para incluir o tipo da reação do usuário logado (se houver)
   // na resposta do post. Assim, o cliente pode mostrar o estado atual da reação (curtido/descurtido) sem precisar fazer uma requisição separada.
   async getMyReaction(postId: string, userId: string) {
-    if (!Types.ObjectId.isValid(postId)) throw new BadRequestException('Invalid post id');
+    if (!Types.ObjectId.isValid(postId))
+      throw new BadRequestException('Invalid post id');
     const reaction = await this.reactionModel.findOne({ postId, userId });
     return { type: reaction?.type ?? null };
   }
 
   async react(postId: string, userId: string, type: ReactionType) {
-    if (!Types.ObjectId.isValid(postId)) throw new BadRequestException('Invalid post id');
+    if (!Types.ObjectId.isValid(postId))
+      throw new BadRequestException('Invalid post id');
 
     const post = await this.postsService.getPostById(postId);
     if (!post) throw new NotFoundException('Post not found');
@@ -52,7 +61,7 @@ export class ReactionsService {
       await this.reactionModel.create({ postId, userId, type });
       await this.postsService.updateStats(postId, type, 1);
     } catch (error) {
-      if (error instanceof MongoServerError && error.code === 11000) {
+      if (error instanceof mongo.MongoServerError && error.code === 11000) {
         throw new ConflictException('You already reacted to this post');
       }
       throw error;
@@ -61,7 +70,8 @@ export class ReactionsService {
   }
 
   async deleteByPostId(postId: string) {
-    if (!Types.ObjectId.isValid(postId)) throw new BadRequestException('Invalid post id');
+    if (!Types.ObjectId.isValid(postId))
+      throw new BadRequestException('Invalid post id');
     return this.reactionModel.deleteMany({ postId });
   }
 }

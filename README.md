@@ -1,7 +1,7 @@
 <h1 align="center">Social Network Backend</h1>
 
 <p align="center">
-  <b>A API de uma rede social em que as pessoas contam como foi a experiência em cada lugar.</b><br>
+  <b>A API de uma rede social de viagens, em que as pessoas contam como foi a experiência em cada lugar.</b><br>
   <sub>API REST · NestJS 11 · TypeScript · MongoDB · Sign in with Apple · Apple Developer Academy, 2026</sub>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## Sobre
 
-Este é o backend de uma rede social sobre lugares, feito em um challenge da **Apple Developer Academy**.
+Este é o backend de uma rede social de viagens, feito em um challenge da **Apple Developer Academy**.
 
 Cada post fala de um lugar e tem um tipo: **dica**, **aviso**, **avaliação**, **dúvida** ou **experiência**. Quem lê pode comentar, curtir, descurtir ou denunciar. O login é feito com a conta da Apple.
 

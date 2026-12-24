@@ -1,7 +1,7 @@
 {
   "name": "internship-backend",
   "version": "0.0.1",
-  "description": "API REST de uma rede social para compartilhar experiências sobre lugares, feita com NestJS e MongoDB",
+  "description": "API REST de uma rede social de viagens, feita com NestJS e MongoDB",
   "author": "Marlon Ribas",
   "private": true,
   "license": "UNLICENSED",
